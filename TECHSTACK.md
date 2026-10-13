@@ -1,4 +1,4 @@
-# 🛠️ التقنيات المستخدمة — منصة CMS بدون رأس محسّنة لمحركات البحث
+# 🛠️ Tech Stack — Headless CMS & SEO-Optimized Blog Platform
 
 - Next.js
 - TypeScript

@@ -1,21 +1,20 @@
-# منصة CMS بدون رأس محسّنة لمحركات البحث
-**Headless CMS & SEO-Optimized Blog Platform** · التصنيف: ويب / تطبيق
+# Headless CMS SEO-Optimized Platform
+**Headless CMS & SEO-Optimized Blog Platform** · Category: Web / App
 
-> هذا المشروع خاص بشركة/عميل محدد، والكود المصدري غير منشور.
-> Private client work — the source code is not public.
+> This project is private client work — the source code is not public.
 
-## نبذة عن المشروع
-Strapi Headless CMS مع Next.js ISR بـ 98/100 Lighthouse SEO.
+## Project overview
+Strapi Headless CMS with Next.js ISR achieving 98/100 Lighthouse SEO.
 
-## أبرز النقاط
-- توجيه ديناميكي + خريطة موقع + RSS + Open Graph
-- Cloudinary لتحويل WebP + CDN عالمي
+## Highlights
+- Dynamic routing + sitemap + RSS + Open Graph
+- Cloudinary for WebP conversion + global CDN
 - Structured Data: Article, BreadcrumbList
 
-## الدور
-مطوّر ويب/تطبيقات: بناء تطبيق الويب من الواجهة حتى الخدمات الخلفية والتكاملات.
+## Role
+Web/App developer: built the web application from frontend through backend services and integrations.
 
-## التقنيات المستخدمة
+## Technologies used
 Next.js, TypeScript, Strapi, PostgreSQL, Cloudinary, Tailwind CSS, Vercel
 
-التفاصيل في [TECHSTACK.md](./TECHSTACK.md).
+Details in [TECHSTACK.md](./TECHSTACK.md).
