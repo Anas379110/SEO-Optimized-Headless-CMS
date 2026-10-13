@@ -1,17 +1,9 @@
 # 🛠️ التقنيات المستخدمة — منصة CMS بدون رأس محسّنة لمحركات البحث
 
-### الواجهة الأمامية (Frontend)
 - Next.js
-### قواعد البيانات والتخزين
+- TypeScript
+- Strapi
 - PostgreSQL
-### البنية التحتية والنشر (DevOps)
+- Cloudinary
+- Tailwind CSS
 - Vercel
-### تكاملات خارجية (Third-party)
-- Strapi (Headless CMS)
-### أدوات مساندة (في كل المشاريع)
-- **Git** لإدارة الإصدارات مع نموذج Branching منظم (Feature Branches + Pull Requests)
-- **اختبارات آلية**: اختبارات وحدة (Unit Tests) للمنطق الحساس، واختبارات تكامل (Integration Tests) لنقاط الـ API الأساسية
-- **مراقبة وتسجيل (Logging & Monitoring)**: تجميع مركزي للسجلات وتنبيهات عند تجاوز حدود معينة في الأداء أو الأخطاء
-
----
-*جزء من [توثيق المشروع الكامل](./PROJECT.md)*
