@@ -1,7 +1,7 @@
 # Headless CMS SEO-Optimized Platform
 **Headless CMS & SEO-Optimized Blog Platform** · Category: Web / App
 
-> This project is private client work — the source code is not public.
+> The source code is not published in this repository.
 
 ## Project overview
 Strapi Headless CMS with Next.js ISR achieving 98/100 Lighthouse SEO.
