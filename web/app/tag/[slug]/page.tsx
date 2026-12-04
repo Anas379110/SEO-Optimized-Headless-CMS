@@ -4,6 +4,9 @@ import { notFound } from 'next/navigation';
 import { getTags, getTagWithPosts } from '@/lib/strapi';
 
 
+// Allow a blocking route so the build also works without a reachable CMS (Docker/CI).
+export const instant = false;
+
 export async function generateStaticParams() {
   // Build must not depend on a reachable CMS (Docker/CI): fall back to
   // on-demand rendering when the API is not there yet.

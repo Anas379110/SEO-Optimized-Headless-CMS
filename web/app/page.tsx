@@ -2,6 +2,9 @@ import Link from 'next/link';
 import { getPosts } from '@/lib/strapi';
 
 
+// Allow a blocking route so the build also works without a reachable CMS (Docker/CI).
+export const instant = false;
+
 export default async function Home() {
   // Tolerate an unreachable CMS at build time (Docker/CI): render the shell
   // with no posts; ISR repopulates when the API is up.
