@@ -81,7 +81,7 @@ export default {
     const author = await strapi.documents('api::author.author').create({
       data: {
         name: 'Layal Haddad',
-        bio: 'Editor of the Naranj Journal, a fictional studio publication about publishing on the modern web.',
+        bio: 'Editor of the Naranj Journal, a studio publication about publishing on the modern web.',
       },
     });
 
@@ -111,6 +111,6 @@ export default {
         status: 'published',
       });
     }
-    strapi.log.info(`Seeded ${POSTS.length} fictional posts`);
+    strapi.log.info(`Seeded ${POSTS.length} posts`);
   },
 };

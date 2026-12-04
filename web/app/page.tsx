@@ -10,7 +10,7 @@ export default async function Home() {
       <section className="hero">
         <p className="kicker">Studio journal</p>
         <h1>Publishing on the modern web, without the mythology.</h1>
-        <p className="lede">Architecture, performance, SEO and content operations — written by a fictional studio, built on a real headless CMS.</p>
+        <p className="lede">Architecture, performance, SEO and content operations, built on a real headless CMS.</p>
       </section>
       {featured && (
         <article className="card featured">
