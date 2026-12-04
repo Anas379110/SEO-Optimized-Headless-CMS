@@ -1,0 +1,17 @@
+{
+  "kind": "collectionType",
+  "collectionName": "posts",
+  "info": { "singularName": "post", "pluralName": "posts", "displayName": "Post", "description": "Blog article" },
+  "options": { "draftAndPublish": true },
+  "pluginOptions": {},
+  "attributes": {
+    "title": { "type": "string", "required": true, "maxLength": 160 },
+    "slug": { "type": "uid", "targetField": "title", "required": true },
+    "excerpt": { "type": "text", "required": true, "maxLength": 300 },
+    "content": { "type": "richtext", "required": true },
+    "cover": { "type": "media", "multiple": false, "required": false, "allowedTypes": ["images"] },
+    "readingTimeMin": { "type": "integer", "min": 1, "default": 5 },
+    "tags": { "type": "relation", "relation": "manyToMany", "target": "api::tag.tag", "mappedBy": "posts" },
+    "author": { "type": "relation", "relation": "manyToOne", "target": "api::author.author", "inversedBy": "posts" }
+  }
+}

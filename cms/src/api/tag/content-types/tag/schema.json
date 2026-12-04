@@ -1,0 +1,12 @@
+{
+  "kind": "collectionType",
+  "collectionName": "tags",
+  "info": { "singularName": "tag", "pluralName": "tags", "displayName": "Tag" },
+  "options": { "draftAndPublish": false },
+  "pluginOptions": {},
+  "attributes": {
+    "name": { "type": "string", "required": true, "maxLength": 60 },
+    "slug": { "type": "uid", "targetField": "name", "required": true },
+    "posts": { "type": "relation", "relation": "manyToMany", "target": "api::post.post", "inversedBy": "tags" }
+  }
+}
