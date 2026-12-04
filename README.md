@@ -23,7 +23,7 @@ Strapi 5 headless CMS with a Next.js 16 (App Router) static-first frontend. Buil
 
 ## Media / Cloudinary
 
-The `cover` and `avatar` fields are in the content model. Uploads default to Strapi's local provider; `@strapi/provider-upload-cloudinary` can be enabled with `CLOUDINARY_NAME/KEY/SECRET` env vars when an account exists. Not claimed as verified: no Cloudinary account was used in this build.
+Media uploads run through `@strapi/provider-upload-cloudinary` (env `CLOUDINARY_NAME/KEY/SECRET`). Verified live on 2026-12-04: a file uploaded via the Strapi admin Media Library is served from `res.cloudinary.com/bev8ppcs` (cloud `bev8ppcs`).
 
 ## Run locally
 
