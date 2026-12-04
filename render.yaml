@@ -4,13 +4,11 @@ services:
     runtime: node
     rootDir: cms
     buildCommand: npm ci && npm run build
-    startCommand: npm run start
+    startCommand: NODE_ENV=production npm run start
     plan: free
     region: frankfurt
     healthCheckPath: /_health
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: DATABASE_CLIENT
         value: postgres
       - key: DATABASE_HOST
@@ -50,11 +48,9 @@ services:
     runtime: node
     rootDir: web
     buildCommand: npm ci && npm run build
-    startCommand: npm run start
+    startCommand: NODE_ENV=production npm run start
     plan: free
     region: frankfurt
     envVars:
-      - key: NODE_ENV
-        value: production
       - key: STRAPI_API_URL
         value: https://atlas-cms-api.onrender.com
