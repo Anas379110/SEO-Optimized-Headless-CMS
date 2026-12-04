@@ -32,14 +32,26 @@ const config = ({ env }: Core.Config.Shared.ConfigParams): Core.Config.Plugin =>
       },
     },
   },
-  upload: {
-    config: {
-      security: {
-        allowedTypes: allowedMediaTypes,
-        deniedTypes,
+  upload: env('CLOUDINARY_NAME')
+    ? {
+        config: {
+          provider: 'cloudinary',
+          providerOptions: {
+            cloud_name: env('CLOUDINARY_NAME'),
+            api_key: env('CLOUDINARY_KEY'),
+            api_secret: env('CLOUDINARY_SECRET'),
+          },
+          actionOptions: { upload: {}, delete: {} },
+        },
+      }
+    : {
+        config: {
+          security: {
+            allowedTypes: allowedMediaTypes,
+            deniedTypes,
+          },
+        },
       },
-    },
-  },
 });
 
 export default config;
