@@ -26,5 +26,14 @@ services:
       - db
     ports:
       - "1337:1337"
+  web:
+    build: ./web
+    environment:
+      STRAPI_API_URL: http://cms:1337
+      SITE_URL: http://localhost:3000
+    depends_on:
+      - cms
+    ports:
+      - "3000:3000"
 volumes:
   pgdata:
