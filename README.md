@@ -1,10 +1,10 @@
 # Headless CMS & SEO-Optimized Blog Platform
 
-Strapi 5 headless CMS with a Next.js 16 (App Router) static-first frontend. Built as the "Naranj Journal", a fictional studio publication with fictional content.
+Strapi 5 headless CMS with a Next.js 16 (App Router) static-first frontend. Built as the "Naranj Journal", a sample studio publication with sample content.
 
 ## Architecture
 
-- `cms/` — Strapi 5 (TypeScript). Content types `Post`, `Tag`, `Author` defined in code; a bootstrap seeds 6 fictional posts, 5 tags and one author, and enables public read access. SQLite locally by default; PostgreSQL via `docker-compose.yml` (`DATABASE_CLIENT=postgres`).
+- `cms/` — Strapi 5 (TypeScript). Content types `Post`, `Tag`, `Author` defined in code; a bootstrap seeds 6 sample posts, 5 tags and one author, and enables public read access. SQLite locally by default; PostgreSQL via `docker-compose.yml` (`DATABASE_CLIENT=postgres`).
 - `web/` — Next.js 16 + TypeScript + custom CSS. All pages prerendered at build time from the CMS API (SSG) with fetch-level revalidation every hour (ISR), so the site serves static HTML and refreshes content in the background.
 
 ## Verified results (measured Dec 4, 2026, production build, local)
