@@ -1,6 +1,6 @@
 # Headless CMS & SEO-Optimized Blog Platform
 
-Strapi 5 headless CMS with a Next.js 16 (App Router) static-first frontend. Built as the "Naranj Journal", a fictional studio publication with fictional demo content.
+Strapi 5 headless CMS with a Next.js 16 (App Router) static-first frontend. Built as the "Naranj Journal", a fictional studio publication with fictional content.
 
 ## Architecture
 
@@ -44,3 +44,7 @@ cd web && npm install && STRAPI_API_URL=http://127.0.0.1:1337 npm run build && n
 ## CI
 
 GitHub Actions: web typecheck (the web production build requires a running CMS, noted in the workflow), CMS full build.
+
+## Language
+
+English-only by design: the Naranj Journal is an English-language editorial publication, so there is no Arabic locale in this build. The visual QA gate covers desktop (1366px) and mobile (390px) screenshots of every page type.

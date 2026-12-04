@@ -29,7 +29,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main className="wrap">{children}</main>
         <footer className="site-footer">
           <div className="wrap">
-            <p>{SITE.name} — a fictional studio publication. Demo content for a headless CMS portfolio build.</p>
+            <p>{SITE.name} — a fictional studio publication. Fictional content for a headless CMS portfolio build.</p>
             <p><a href="/rss.xml">RSS feed</a> · <a href="/sitemap.xml">Sitemap</a></p>
           </div>
         </footer>
