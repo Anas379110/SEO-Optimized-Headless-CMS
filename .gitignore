@@ -6,3 +6,5 @@ build/
 .cache/
 .env
 *.log
+.strapi/
+.strapi-updater.json
