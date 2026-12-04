@@ -3,7 +3,9 @@ import { getPosts } from '@/lib/strapi';
 
 
 export default async function Home() {
-  const posts = await getPosts();
+  // Tolerate an unreachable CMS at build time (Docker/CI): render the shell
+  // with no posts; ISR repopulates when the API is up.
+  const posts = await getPosts().catch(() => []);
   const [featured, ...rest] = posts;
   return (
     <>

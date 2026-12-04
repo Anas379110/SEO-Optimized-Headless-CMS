@@ -5,7 +5,7 @@ import { SITE } from '@/lib/site';
 const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
 export async function GET() {
-  const posts = await getPosts();
+  const posts = await getPosts().catch(() => []);
   const items = posts.map((p) => `    <item>
       <title>${esc(p.title)}</title>
       <link>${SITE.url}/blog/${p.slug}</link>

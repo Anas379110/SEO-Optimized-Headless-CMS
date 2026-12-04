@@ -6,8 +6,14 @@ import { SITE } from '@/lib/site';
 
 
 export async function generateStaticParams() {
-  const posts = await getPosts();
-  return posts.map((p) => ({ slug: p.slug }));
+  // Build must not depend on a reachable CMS (Docker/CI): fall back to
+  // on-demand rendering when the API is not there yet.
+  try {
+    const posts = await getPosts();
+    return posts.map((p) => ({ slug: p.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {

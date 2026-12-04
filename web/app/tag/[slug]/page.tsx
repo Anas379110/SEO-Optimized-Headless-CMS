@@ -5,8 +5,14 @@ import { getTags, getTagWithPosts } from '@/lib/strapi';
 
 
 export async function generateStaticParams() {
-  const tags = await getTags();
-  return tags.map((t) => ({ slug: t.slug }));
+  // Build must not depend on a reachable CMS (Docker/CI): fall back to
+  // on-demand rendering when the API is not there yet.
+  try {
+    const tags = await getTags();
+    return tags.map((t) => ({ slug: t.slug }));
+  } catch {
+    return [];
+  }
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
