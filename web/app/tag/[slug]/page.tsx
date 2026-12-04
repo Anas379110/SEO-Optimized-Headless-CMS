@@ -9,22 +9,27 @@ export async function generateStaticParams() {
   // on-demand rendering when the API is not there yet.
   try {
     const tags = await getTags();
-    return tags.map((t) => ({ slug: t.slug }));
+    if (tags.length > 0) return tags.map((t) => ({ slug: t.slug }));
   } catch {
-    return [];
+    // CMS unreachable at build time (Docker/CI): fall through to placeholder.
   }
+  // Cache Components requires at least one param; this placeholder renders
+  // notFound() at build and real tags are generated on demand at runtime.
+  return [{ slug: '__build-placeholder__' }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const d = await getTagWithPosts(slug);
+  let d: Awaited<ReturnType<typeof getTagWithPosts>> = null;
+  try { d = await getTagWithPosts(slug); } catch { return {}; }
   return d ? { title: `Articles tagged ${d.tag.name}`, description: `All Naranj Journal articles tagged ${d.tag.name}.` } : {};
 }
 
 
 export default async function TagPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const d = await getTagWithPosts(slug);
+  let d: Awaited<ReturnType<typeof getTagWithPosts>> = null;
+  try { d = await getTagWithPosts(slug); } catch { notFound(); }
   if (!d) notFound();
   return (
     <>

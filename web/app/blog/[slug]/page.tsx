@@ -10,15 +10,19 @@ export async function generateStaticParams() {
   // on-demand rendering when the API is not there yet.
   try {
     const posts = await getPosts();
-    return posts.map((p) => ({ slug: p.slug }));
+    if (posts.length > 0) return posts.map((p) => ({ slug: p.slug }));
   } catch {
-    return [];
+    // CMS unreachable at build time (Docker/CI): fall through to placeholder.
   }
+  // Cache Components requires at least one param; this placeholder renders
+  // notFound() at build and real posts are generated on demand at runtime.
+  return [{ slug: '__build-placeholder__' }];
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const post = await getPost(slug);
+  let post: Awaited<ReturnType<typeof getPost>> = null;
+  try { post = await getPost(slug); } catch { return {}; }
   if (!post) return {};
   const url = `${SITE.url}/blog/${post.slug}`;
   return {
@@ -31,7 +35,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const post = await getPost(slug);
+  let post: Awaited<ReturnType<typeof getPost>> = null;
+  try { post = await getPost(slug); } catch { notFound(); }
   if (!post) notFound();
   const url = `${SITE.url}/blog/${post.slug}`;
   const articleLd = {
