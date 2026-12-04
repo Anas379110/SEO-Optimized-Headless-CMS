@@ -19,14 +19,14 @@
     "@strapi/database": "5.65.0",
     "@strapi/plugin-cloud": "5.65.0",
     "@strapi/plugin-users-permissions": "5.65.0",
+    "@strapi/provider-upload-cloudinary": "5.65.0",
     "@strapi/strapi": "5.65.0",
     "better-sqlite3": "12.11.1",
+    "pg": "^8.13.1",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-router-dom": "^6.30.3",
-    "styled-components": "^6.0.0",
-    "pg": "^8.13.1",
-    "@strapi/provider-upload-cloudinary": "5.65.0"
+    "styled-components": "^6.0.0"
   },
   "devDependencies": {
     "@types/node": "^22",
@@ -41,5 +41,8 @@
   "strapi": {
     "uuid": "416d2d67-0d83-434b-84d6-d334e9bd5513",
     "installId": "cc00a39e0fb52f01761d0f83fffd317e1c7f0d0c92d31a5d3d8123d913e8ed9a"
+  },
+  "optionalDependencies": {
+    "fsevents": "^2.3.3"
   }
 }
